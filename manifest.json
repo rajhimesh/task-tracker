@@ -1,15 +1,16 @@
 {
-  "name": "My Task Tracker",
+  "name": "Quick Task Tracker",
   "short_name": "Tasks",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#0b0f19",
-  "theme_color": "#4f46e5",
+  "theme_color": "#1e1b4b",
   "icons": [
     {
       "src": "./icon.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
