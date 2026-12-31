@@ -3,6 +3,9 @@ const input = document.querySelector("#task-input");
 const list = document.querySelector("#task-list");
 const count = document.querySelector("#task-count");
 const clearBtn = document.querySelector("#clear-completed");
+const exportBtn = document.querySelector("#export-btn");
+const importBtn = document.querySelector("#import-btn");
+const importFile = document.querySelector("#import-file");
 
 const STORAGE_KEY = "my-tasks";
 //saves from non-JSON inputs
@@ -106,6 +109,57 @@ clearBtn.addEventListener("click", () => {
     renderTasks();
 })
 
-renderTasks();
+// Export tasks as a downloadable .json file
+exportBtn.addEventListener("click", () => {
+  const json = JSON.stringify(tasks, null, 2);
+  const blob = new Blob([json], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
 
-// NEXT SESSION: Topic 5 complete! (Quick Task Tracker w/ DOM, delegation, localStorage, counter & Clear Completed)
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `tasks-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  link.click();
+
+  URL.revokeObjectURL(url);
+});
+
+// Trigger the hidden file picker when clicking "Import JSON"
+importBtn.addEventListener("click", () => {
+  importFile.click();
+});
+
+// Read, validate, and restore tasks from the selected file
+importFile.addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  try {
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+
+    const isValid =
+      Array.isArray(parsed) &&
+      parsed.every(
+        (item) =>
+          item &&
+          typeof item.id === "string" &&
+          typeof item.text === "string" &&
+          typeof item.done === "boolean"
+      );
+
+    if (!isValid) {
+      alert("Invalid backup file: expected a list of tasks.");
+      return;
+    }
+
+    tasks = parsed;
+    saveTasks();
+    renderTasks();
+  } catch {
+    alert("Could not read file. Make sure it is valid JSON.");
+  } finally {
+    importFile.value = ""; // Allows re-importing the same filename later
+  }
+});
+
+renderTasks();
