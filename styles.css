@@ -1,0 +1,344 @@
+/* =========================================
+   1. Design Tokens (Auto Light + Dark Mode)
+   ========================================= */
+:root {
+  --bg-canvas: #f3f5f9;
+  --bg-card: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-hover: #f1f5f9;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-ring: rgba(79, 70, 229, 0.22);
+
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04),
+                 0 12px 32px -4px rgba(15, 23, 42, 0.08);
+  --transition: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-canvas: #0b0f19;
+    --bg-card: #111827;
+    --bg-subtle: #161f32;
+    --bg-hover: #1e293b;
+
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    --border: #1f2937;
+    --border-strong: #334155;
+
+    --accent: #6366f1;
+    --accent-hover: #818cf8;
+    --accent-ring: rgba(99, 102, 241, 0.3);
+
+    --danger: #f87171;
+    --danger-bg: rgba(248, 113, 113, 0.12);
+
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3),
+                   0 18px 40px -8px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* =========================================
+   2. Base & Card Layout (No Wrapper Needed)
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  padding: clamp(20px, 6vh, 64px) 16px;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light dark;
+}
+
+body {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 28px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+h2 {
+  margin: 0 0 20px;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+/* =========================================
+   3. Form & Primary Input
+   ========================================= */
+#task-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+#task-input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition), box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+#task-input::placeholder {
+  color: var(--text-muted);
+}
+
+#task-input:hover {
+  border-color: var(--border-strong);
+}
+
+#task-input:focus {
+  outline: none;
+  background-color: var(--bg-card);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+#task-form button[type="submit"] {
+  padding: 11px 18px;
+  font: inherit;
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--accent);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition), transform var(--transition),
+    box-shadow var(--transition);
+}
+
+#task-form button[type="submit"]:hover {
+  background-color: var(--accent-hover);
+}
+
+#task-form button[type="submit"]:active {
+  transform: scale(0.97);
+}
+
+/* =========================================
+   4. Task List & Pure-CSS Checkbox
+   ========================================= */
+#task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#task-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+#task-list li:hover {
+  background-color: var(--bg-hover);
+}
+
+/* Custom circular checkbox without changing app.js */
+#task-list li::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+#task-list li:hover::before {
+  border-color: var(--accent);
+}
+
+#task-list li.done::before {
+  content: "✓";
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+#task-list li span {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  transition: color var(--transition), opacity var(--transition);
+}
+
+#task-list li.done span {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+/* Delete Button */
+.delete-btn {
+  padding: 5px 10px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0.65;
+  transition: color var(--transition), background-color var(--transition),
+    opacity var(--transition);
+}
+
+#task-list li:hover .delete-btn,
+.delete-btn:focus-visible {
+  opacity: 1;
+}
+
+.delete-btn:hover {
+  color: var(--danger);
+  background-color: var(--danger-bg);
+}
+
+/* Empty State */
+#task-list li.empty-msg {
+  justify-content: center;
+  text-align: center;
+  padding: 32px 16px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  background-color: var(--bg-subtle);
+  border: 1px dashed var(--border-strong);
+  cursor: default;
+}
+
+#task-list li.empty-msg::before {
+  display: none;
+}
+
+#task-list li.empty-msg:hover {
+  background-color: var(--bg-subtle);
+}
+
+/* =========================================
+   5. Footer & Clear Completed Button
+   ========================================= */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+#clear-completed {
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--transition), background-color var(--transition),
+    border-color var(--transition);
+}
+
+#clear-completed:hover:not(:disabled) {
+  color: var(--danger);
+  border-color: var(--danger);
+  background-color: var(--danger-bg);
+}
+
+#clear-completed:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   6. Keyboard Accessibility & Mobile Polish
+   ========================================= */
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 20px 16px;
+  }
+
+  #task-form {
+    flex-direction: column;
+  }
+
+  #task-form button[type="submit"] {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
