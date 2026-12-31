@@ -17,6 +17,13 @@ function loadTasks () {
     }
 }
 let tasks = loadTasks();
+//save unsaved inputs
+const DRAFT_KEY = "quick-task-draft";
+input.value = localStorage.getItem(DRAFT_KEY) ?? "";
+
+input.addEventListener("input", () => {
+  localStorage.setItem(DRAFT_KEY, input.value);
+});
 
 //helper
 function saveTasks() {
@@ -75,6 +82,7 @@ form.addEventListener("submit", (event) => {
     renderTasks();
 
     input.value = '';
+    localStorage.removeItem(DRAFT_KEY);
     input.focus();
 })
 
