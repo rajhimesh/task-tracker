@@ -23,7 +23,13 @@
     <button id="clear-completed" type="button">Clear Completed</button>
   </div>
 
-  <!-- `defer` waits for the HTML to parse and works even if you double-click index.html directly -->
+  <div class="backup-bar">
+    <button id="export-btn" type="button">Export JSON</button>
+    <button id="import-btn" type="button">Import JSON</button>
+    <input id="import-file" type="file" accept="application/json" hidden />
+  </div>
+
+
   <script src="./app.js" defer></script>
 </body>
 
