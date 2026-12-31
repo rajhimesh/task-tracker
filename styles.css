@@ -374,3 +374,55 @@ button:focus-visible {
   background-color: var(--bg-hover);
   border-color: var(--border-strong);
 }
+
+/* =========================================
+   8. Native-App Feel & Mobile Touch Polish
+   ========================================= */
+html,
+body {
+  /* Stops Android Chrome's pull-to-refresh when scrolling past the top */
+  overscroll-behavior-y: none;
+}
+
+html {
+  /* Resizes cleanly when the Android keyboard slides up */
+  min-height: 100dvh;
+}
+
+#task-input {
+  /* 16px prevents mobile browsers from auto-zooming when you tap the input */
+  font-size: 1rem;
+}
+
+button,
+#task-list li {
+  /* Kills double-tap-to-zoom delay and Android's grey/blue tap flash box */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#task-list li {
+  transition: background-color var(--transition), border-color var(--transition),
+    transform 100ms ease;
+}
+
+/* Tactile press feedback on touchscreens and clicks */
+#task-list li:active:not(.empty-msg),
+.delete-btn:active,
+#clear-completed:active:not(:disabled),
+#export-btn:active,
+#import-btn:active {
+  transform: scale(0.985);
+}
+
+/* Touchscreens have no hover: keep rows & Delete comfortably tappable */
+@media (hover: none) {
+  #task-list li {
+    min-height: 48px;
+  }
+
+  .delete-btn {
+    opacity: 0.9;
+    padding: 8px 12px;
+  }
+}
