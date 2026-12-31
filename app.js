@@ -7,7 +7,7 @@ const exportBtn = document.querySelector("#export-btn");
 const importBtn = document.querySelector("#import-btn");
 const importFile = document.querySelector("#import-file");
 
-const STORAGE_KEY = "my-task-tracker";
+const STORAGE_KEY = "my-task-tracker-v1";
 //saves from non-JSON inputs
 function loadTasks () {
     try {
