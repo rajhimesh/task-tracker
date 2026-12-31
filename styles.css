@@ -342,3 +342,35 @@ button:focus-visible {
     transition: none !important;
   }
 }
+
+/* =========================================
+   7. Create Backup
+   ========================================= */
+.backup-bar {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#export-btn,
+#import-btn {
+  flex: 1;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--transition), background-color var(--transition),
+    border-color var(--transition);
+}
+
+#export-btn:hover,
+#import-btn:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-hover);
+  border-color: var(--border-strong);
+}
