@@ -163,3 +163,11 @@ importFile.addEventListener("change", async (event) => {
 });
 
 renderTasks();
+
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch((err) => {
+      console.error("Service Worker registration failed:", err);
+    });
+  });
+}
